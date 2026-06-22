@@ -1,0 +1,28 @@
+:root {
+  /* PRD §7 — "the editor's margin" palette */
+  --paper: #fbf9f4;
+  --ink: #1a1a17;
+  --graphite: #6b6862;
+  --redline: #c2412d;
+  --wash: #ece7dc;
+
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.45 var(--body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

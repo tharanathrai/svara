@@ -1,0 +1,139 @@
+.spike {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+  min-height: 100svh;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--wash);
+}
+.brand {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.tag {
+  color: var(--graphite);
+  font-size: 13px;
+}
+
+.stage {
+  padding: 48px 0;
+}
+.label {
+  color: var(--graphite);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 40px 0 14px;
+}
+.stage .label:first-child {
+  margin-top: 0;
+}
+
+/* The signature component.
+   Fixed width + height come from pretext, so the block NEVER reflows while words
+   ripple in. Each line is a fixed-width, no-wrap row at its known y; the WORD is
+   the animated unit — a soft horizontal slide-in, cozy-game style. */
+.poem {
+  position: relative;
+}
+.poem-line {
+  position: absolute;
+  left: 0;
+  display: block;
+  white-space: nowrap; /* pretext already chose the break; never re-wrap */
+  /* MUST match DISPLAY_FONT + DISPLAY_LINE_HEIGHT in src/pretext/fonts.ts */
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 42px;
+  color: var(--ink);
+}
+.poem-word {
+  display: inline-block;
+  white-space: pre; /* preserve the trailing space inside the word span */
+  /* compositor-friendly: opacity + transform; a hair of blur for softness */
+  opacity: 0;
+  transform: translateX(-0.62em);
+  filter: blur(6px);
+  /* slow + soft cozy drift. `both` holds the word hidden through its stagger
+     delay, then keeps the end state. */
+  animation: word-drift 1050ms cubic-bezier(0.16, 0.68, 0.22, 1) both;
+}
+
+@keyframes word-drift {
+  from {
+    opacity: 0;
+    transform: translateX(-0.62em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* Reduced motion: show every word at once, no cascade. Toggled by the container
+   class (forced switch) and the OS media query below. */
+.poem--still .poem-word {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poem-word {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--wash);
+  font-size: 14px;
+  color: var(--graphite);
+}
+.controls button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--paper);
+  background: var(--ink);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.controls button:focus-visible,
+.controls input:focus-visible {
+  outline: 2px solid var(--redline);
+  outline-offset: 2px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls label strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.controls .status {
+  margin-left: auto;
+  font-style: italic;
+}
