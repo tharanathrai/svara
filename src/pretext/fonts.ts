@@ -5,6 +5,7 @@ export const DISPLAY_FONT = '600 32px Fraunces'
 export const DISPLAY_LINE_HEIGHT = 42 // px, matches CSS line-height on .poem
 
 export const BODY_FONT = '400 16px Inter'
+export const BODY_LINE_HEIGHT = 24 // px, matches 16px/1.45 body leading, rounded
 
 // Resolve before first pretext measure so measureText sees the real face, not a fallback.
 export async function loadFonts(): Promise<void> {

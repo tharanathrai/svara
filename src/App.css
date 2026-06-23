@@ -137,3 +137,357 @@
   margin-left: auto;
   font-style: italic;
 }
+
+/* ============================================================================
+   svara — the product (editor's-margin aesthetic). Spike styles above are kept
+   for src/spike. Boldness is spent in ONE place: the PoemText cascade. Every-
+   thing else is quiet ink-on-paper with a single earned redline.
+   ========================================================================== */
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 24px 96px;
+  min-height: 100svh;
+}
+
+.app-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--wash);
+}
+.app-stage {
+  padding: 56px 0 0;
+}
+
+/* ---- shared phase scaffolding ---- */
+.phase {
+  animation: phase-in 420ms ease both;
+}
+@keyframes phase-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.phase-eyebrow,
+.step-count,
+.presets-label,
+.clean-label,
+.share-label {
+  color: var(--graphite);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 0 0 18px;
+}
+.phase-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+.phase-sub {
+  color: var(--graphite);
+  font-size: 15px;
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+.form-error {
+  color: var(--redline);
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---- buttons (one ink fill, one quiet ghost) ---- */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  border-radius: 7px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--redline);
+  outline-offset: 2px;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--ink {
+  color: var(--paper);
+  background: var(--ink);
+}
+.btn--ink:hover:not(:disabled) { background: #000; }
+.btn--ghost {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--wash);
+}
+.btn--ghost:hover:not(:disabled) { border-color: var(--graphite); }
+.btn--ghost.is-active {
+  border-color: var(--ink);
+  background: var(--wash);
+}
+/* a quiet pull toward "you're done" once the user has sparred enough */
+.btn--nudge { border-color: var(--redline); color: var(--redline); }
+
+/* ---- inputs ---- */
+input[type='text'],
+.setup-form input,
+textarea {
+  font: inherit;
+  width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--wash);
+  border-radius: 8px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.setup-form input { font-size: 17px; }
+textarea { line-height: 1.5; }
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--redline);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+/* ---- Setup ---- */
+.setup-form {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 56px;
+  align-items: stretch;
+}
+.setup-form input { flex: 1; }
+.presets { border-top: 1px solid var(--wash); padding-top: 24px; }
+.presets-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.preset-chip {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid var(--wash);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.preset-chip:hover { border-color: var(--graphite); background: var(--wash); }
+.preset-chip:focus-visible { outline: 2px solid var(--redline); outline-offset: 2px; }
+.preset-chip strong { font-size: 15px; }
+.preset-chip span { color: var(--graphite); font-size: 13px; }
+
+/* ---- Draft ---- */
+.draft-actions { margin-top: 16px; }
+
+/* ---- Substance ---- */
+.subtext-hero { margin: 8px 0 40px; }
+.nvc {
+  margin: 0 0 36px;
+  border-left: 2px solid var(--wash);
+}
+.nvc-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding: 9px 0 9px 18px;
+}
+.nvc-row dt {
+  color: var(--graphite);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 3px;
+}
+.nvc-row dd { margin: 0; font-size: 16px; }
+.clean {
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 32px;
+}
+.clean-version {
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0;
+}
+.substance-actions { display: flex; gap: 12px; }
+
+/* ---- Arena ---- */
+.arena-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.arena-layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 28px;
+  margin: 8px 0 24px;
+  min-height: 240px;
+}
+.transcript { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.bubble {
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 11px 15px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+}
+.bubble--user {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-right-radius: 4px;
+}
+.bubble--other {
+  align-self: flex-start;
+  background: var(--wash);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+}
+.bubble--typing { display: inline-flex; gap: 5px; }
+.bubble--typing span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--graphite);
+  animation: typing 1s infinite ease-in-out both;
+}
+.bubble--typing span:nth-child(2) { animation-delay: 0.15s; }
+.bubble--typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* the coach lives literally in the margin */
+.arena-margin { border-left: 1px solid var(--wash); padding-left: 24px; }
+.margin-empty { color: var(--graphite); font-size: 13px; font-style: italic; margin: 0; }
+.margin-note { animation: phase-in 320ms ease both; }
+.margin-flag {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.margin-flag--good { color: var(--ink); background: var(--wash); }
+.margin-flag--neutral { color: var(--graphite); background: var(--wash); }
+.margin-flag--watch { color: var(--paper); background: var(--redline); }
+.margin-implies { font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
+.margin-nudge {
+  font-size: 13px;
+  color: var(--graphite);
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--wash);
+}
+
+/* resistance — the other place the redline is earned */
+.resistance { display: flex; align-items: center; gap: 10px; }
+.resistance-label {
+  color: var(--graphite);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.resistance-track {
+  display: block;
+  width: 96px; height: 4px;
+  background: var(--wash);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.resistance-fill {
+  display: block; height: 100%;
+  background: var(--redline);
+  border-radius: 999px;
+  transition: width 500ms cubic-bezier(0.16, 0.68, 0.22, 1);
+}
+
+.arena-form { display: flex; flex-direction: column; gap: 12px; }
+.arena-actions { display: flex; gap: 12px; }
+
+/* ---- Reveal / ShareCard ---- */
+.reveal-stage { display: flex; justify-content: center; padding: 8px 0 28px; }
+.share-card {
+  background: var(--paper);
+  border: 1px solid var(--wash);
+  box-shadow: 0 18px 48px -28px rgba(26, 26, 23, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  overflow: hidden;
+}
+.share-card--vertical { width: 360px; height: 640px; padding: 48px 40px; }
+.share-card--square { width: 460px; height: 460px; padding: 40px 44px; }
+.share-brand {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.share-block { display: flex; flex-direction: column; gap: 10px; }
+.share-before {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--graphite);
+  margin: 0;
+}
+.share-before .cut {
+  color: var(--redline);
+  text-decoration: line-through;
+  text-decoration-color: var(--redline);
+}
+.share-rule { width: 100%; border: none; border-top: 1px solid var(--wash); margin: 0; }
+
+.reveal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.ratio-toggle { display: flex; gap: 6px; }
+.reveal-restart { margin-left: auto; }
+
+/* ---- Redirect ---- */
+.phase--redirect { max-width: 30rem; }
+.redirect-message {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 0 0 28px;
+}
+
+/* ---- mobile / portrait ---- */
+@media (max-width: 560px) {
+  .app-stage { padding-top: 40px; }
+  .setup-form { flex-direction: column; }
+  .presets-row { grid-template-columns: 1fr; }
+  .arena-layout { grid-template-columns: 1fr; }
+  .arena-margin { border-left: none; border-top: 1px solid var(--wash); padding-left: 0; padding-top: 18px; }
+  .substance-actions, .arena-actions { flex-direction: column; }
+  .share-card--square { width: 360px; height: 360px; }
+}
